@@ -49,7 +49,7 @@ flowchart LR
    npm run dev
    ```
 5. **See it.** Open [http://localhost:3000](http://localhost:3000). You should see **India Trip Planner: Coming soon: your trip planner**.
-   Click **💬 Give me a quote**. A quote with **✓ Gemini is connected** means your key works.
+   Then open [http://localhost:3000/api/health](http://localhost:3000/api/health): `"ok": true` means your key works.
 
 ### Put it online
 
@@ -69,7 +69,7 @@ From now on, every push to `main` redeploys automatically.
 - [ ] The project is in **your own** GitHub repo, and `.env.local` is **not** in it
 - [ ] Your `.vercel.app` link loads the same page from a phone or another browser
 - [ ] `GOOGLE_GENERATIVE_AI_API_KEY` is set in Vercel → Settings → Environment Variables
-- [ ] **Give me a quote** works on your live link
+- [ ] `/api/health` returns `"ok": true` on your live link
 - [ ] You posted your live link in the cohort chat
 
 ---
@@ -105,14 +105,14 @@ flowchart LR
 ```
 ai-app-starter/
 ├── app/
-│   ├── page.tsx              # The home page: placeholder, quote button, changelog
+│   ├── page.tsx              # The home page: placeholder, weather button, changelog
 │   ├── layout.tsx            # Shared HTML shell, fonts and page title
 │   ├── globals.css           # Tailwind CSS setup and colours
 │   └── api/
 │       ├── health/route.ts   # GET /api/health: checks your Gemini key (server only)
-│       └── quote/route.ts    # POST /api/quote: asks Gemini for a quote (server only)
+│       └── weather/route.ts  # POST /api/weather: 10-day forecast from Open-Meteo (server only)
 ├── components/
-│   ├── quote-button.tsx      # "Give me a quote" button (runs in the browser)
+│   ├── weather-button.tsx    # "Show my weather" button (runs in the browser)
 │   └── rangoli.tsx           # Decorative rangoli art for the landing page
 ├── lib/
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
@@ -143,32 +143,21 @@ ai-app-starter/
 
 ## Checking the Gemini connection
 
-Two ways to check that your key works, so a problem shows up now and not halfway through M1. Both use the model in `lib/model.ts` (`gemini-3.5-flash-lite`).
-
-**💬 Give me a quote** (on the home page): the friendly way. The button calls `POST /api/quote` on your own server, which asks Gemini for a quote from a famous person. AI can misquote, so check a quote before repeating it. Your browser never sees the key.
-
-```mermaid
-sequenceDiagram
-  participant B as 🌐 Browser
-  participant S as 🔒 /api/quote (server)
-  participant G as ✨ Gemini
-  B->>S: POST /api/quote
-  S->>G: "Give me a quote" + API key
-  G-->>S: quote + author
-  S-->>B: { quote, author }
-```
-
-**`/api/health`**: the technical way. Open it in the browser to see a JSON report.
+Open `/api/health` in the browser to check that your key works, so a problem shows up now and not halfway through M1. It makes one tiny call to the model in `lib/model.ts` (`gemini-3.5-flash-lite`) and returns a JSON report.
 
 | What you see | Meaning |
 | --- | --- |
-| A quote, or `"ok": true` | Key works 🎉 |
+| `"ok": true` | Key works 🎉 |
 | "... is not set" | No key found. Check `.env.local` (then restart `npm run dev`) or Vercel's env variables (then redeploy) |
 | "Gemini rejected the API key" | Key is wrong or was deleted. Paste it again from Google AI Studio |
 | "Gemini doesn't recognise the model" | The model ID in `lib/model.ts` is wrong or retired |
 | "rate limit or quota reached" | Too many calls. Wait a minute |
 
-> Each quote and each visit to `/api/health` is a real (small) Gemini call that counts against your quota, so don't share your link with a crowd until you add limits.
+> Each visit to `/api/health` is a real (small) Gemini call that counts against your quota, so don't share your link with a crowd until you add limits.
+
+## Local weather
+
+**🌦️ Show my weather** (on the home page) asks for your location, then lists the next 10 days. The browser rounds your coordinates to about 1 km and sends them to `POST /api/weather`, which asks [Open-Meteo](https://open-meteo.com) for the forecast. It needs no API key, is free for non-commercial use, and doesn't use Gemini.
 
 ## Working with AI coding assistants
 

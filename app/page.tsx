@@ -1,5 +1,5 @@
-import { QuoteButton } from "@/components/quote-button";
 import { Rangoli } from "@/components/rangoli";
+import { WeatherButton } from "@/components/weather-button";
 
 type ChangelogEntry = {
   milestone: string;
@@ -18,7 +18,7 @@ const changelog: ChangelogEntry[] = [
       "Model ID set in one place: lib/model.ts",
       "Shared project rules for AI coding assistants",
       "Night-sky landing page with rangoli-inspired art",
-      "\"Give me a quote\" button to check the Gemini connection",
+      "\"Show my weather\" button with a 10-day local forecast",
     ],
   },
 ];
@@ -47,7 +47,7 @@ export default function Home() {
           Coming soon: your trip planner
         </p>
 
-        <QuoteButton />
+        <WeatherButton />
 
         <section aria-labelledby="changelog" className="mt-16 text-left">
           <h2
