@@ -6,7 +6,7 @@
 As a traveller, I want to see the next 10 days of weather in my starting city, so that I can decide when to set off.
 
 ## 2. Done when
-- [ ] When I fill in "Starting city" and click "Show local weather", I see the matched place and 10 days, each with the date, conditions, high and low in °C, and chance of rain.
+- [ ] When I fill in "Starting city" and click "Show local weather", I see the matched place and 10 days, each with the date, conditions, high and low in °F, and chance of rain.
 - [ ] When the starting city is empty, I see a message asking me to enter it.
 - [ ] When the city can't be found, I see a friendly message.
 - [ ] When the weather service fails, I see a friendly message, not a crash.
@@ -15,7 +15,7 @@ As a traveller, I want to see the next 10 days of weather in my starting city, s
 - Using the browser's location
 - Weather for the travel month or for other stops on the trip
 - AI summaries or travel advice about the weather
-- Hourly forecasts or °F
+- Hourly forecasts or a °C/°F switch
 
 ---
 

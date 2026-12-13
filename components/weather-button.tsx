@@ -96,7 +96,7 @@ export function WeatherButton({ city }: { city: string }) {
                     {describeWeather(day.code)}
                   </span>
                   <span className="text-white/90">
-                    {Math.round(day.high)}° / {Math.round(day.low)}°C
+                    {Math.round(day.high)}° / {Math.round(day.low)}°F
                   </span>
                   <span className="text-sky-300 sm:text-right">
                     {day.rainChance === null ? "–" : `${day.rainChance}% rain`}

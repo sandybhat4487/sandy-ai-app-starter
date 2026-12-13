@@ -91,6 +91,7 @@ export async function POST(request: Request) {
       daily:
         "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
       forecast_days: "10",
+      temperature_unit: "fahrenheit",
       timezone: "auto",
     });
     const { daily } = forecastSchema.parse(
