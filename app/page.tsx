@@ -1,4 +1,5 @@
 import { Rangoli } from "@/components/rangoli";
+import { TripForm } from "@/components/trip-form";
 import { WeatherButton } from "@/components/weather-button";
 
 type ChangelogEntry = {
@@ -9,6 +10,15 @@ type ChangelogEntry = {
 
 // Newest first. Add an entry here each time you finish a milestone.
 const changelog: ChangelogEntry[] = [
+  {
+    milestone: "M1",
+    title: "Trip form and first itinerary",
+    changes: [
+      "Trip form: region, starting city, month, days, travelers, budget and interests",
+      "Day-by-day plan from Gemini, shown as one card per day",
+      "Travel times, costs and season advice are labelled as estimates",
+    ],
+  },
   {
     milestone: "M0",
     title: "Placeholder app live",
@@ -33,7 +43,7 @@ export default function Home() {
         <Rangoli className="absolute -right-20 -top-20 w-52 opacity-15 sm:-right-28 sm:-top-28 sm:w-80" />
       </div>
 
-      <div className="relative w-full max-w-xl text-center">
+      <div className="relative w-full max-w-2xl text-center">
         <p className="text-sm font-medium uppercase tracking-widest text-amber-300">
           AI Developers Workshop
         </p>
@@ -43,9 +53,7 @@ export default function Home() {
         <p className="mt-4 text-lg text-white/75">
           A multi-agent assistant that plans realistic trips across India.
         </p>
-        <p className="mt-10 inline-block rounded-full border border-white/25 bg-white/10 px-5 py-2 text-sm backdrop-blur-sm">
-          Coming soon: your trip planner
-        </p>
+        <TripForm />
 
         <WeatherButton />
 

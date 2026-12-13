@@ -47,6 +47,7 @@ Every feature starts from a one-page spec in `docs/specs/` (copied from `docs/sp
 - `npm run build`: production build (must pass with no key)
 - `npm run lint`: ESLint
 - `GET /api/health`: checks the Gemini key with one tiny call
+- `POST /api/plan`: Gemini plans a trip from the home page form, as structured output
 - `POST /api/weather`: 10-day forecast from Open-Meteo, no key needed (used by the home page's "Show my weather" button)
 
 <!-- BEGIN:nextjs-agent-rules -->

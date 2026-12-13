@@ -48,7 +48,7 @@ flowchart LR
    ```bash
    npm run dev
    ```
-5. **See it.** Open [http://localhost:3000](http://localhost:3000). You should see **India Trip Planner: Coming soon: your trip planner**.
+5. **See it.** Open [http://localhost:3000](http://localhost:3000). You should see **India Trip Planner** with a trip form.
    Then open [http://localhost:3000/api/health](http://localhost:3000/api/health): `"ok": true` means your key works.
 
 ### Put it online
@@ -105,18 +105,23 @@ flowchart LR
 ```
 ai-app-starter/
 ├── app/
-│   ├── page.tsx              # The home page: placeholder, weather button, changelog
+│   ├── page.tsx              # The home page: trip form, weather button, changelog
 │   ├── layout.tsx            # Shared HTML shell, fonts and page title
 │   ├── globals.css           # Tailwind CSS setup and colours
 │   └── api/
 │       ├── health/route.ts   # GET /api/health: checks your Gemini key (server only)
+│       ├── plan/route.ts     # POST /api/plan: Gemini plans a trip (server only)
 │       └── weather/route.ts  # POST /api/weather: 10-day forecast from Open-Meteo (server only)
 ├── components/
+│   ├── trip-form.tsx         # The trip form (runs in the browser)
+│   ├── itinerary-cards.tsx   # One card per day of the plan
 │   ├── weather-button.tsx    # "Show my weather" button (runs in the browser)
 │   └── rangoli.tsx           # Decorative rangoli art for the landing page
 ├── lib/
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
-│   └── gemini-errors.ts      # Friendly messages for key and model problems
+│   ├── gemini-errors.ts      # Friendly messages for key and model problems
+│   ├── itinerary.ts          # Zod schemas for the trip form and the plan
+│   └── prompts.ts            # The trip planner's prompts
 ├── data/                     # Reference data: travel times and seasons (from M1)
 ├── docs/
 │   ├── spec-template.md      # One-page spec: copy it for every new feature
@@ -154,6 +159,10 @@ Open `/api/health` in the browser to check that your key works, so a problem sho
 | "rate limit or quota reached" | Too many calls. Wait a minute |
 
 > Each visit to `/api/health` is a real (small) Gemini call that counts against your quota, so don't share your link with a crowd until you add limits.
+
+## Planning a trip
+
+Fill in the form on the home page and click **Plan my trip**. `POST /api/plan` sends the details to Gemini and returns a plan that matches the `Itinerary` schema, shown as one card per day. Travel times, costs and season advice are AI estimates, so check them before booking. Each plan is a real Gemini call that counts against your quota.
 
 ## Local weather
 
