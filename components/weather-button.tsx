@@ -6,7 +6,7 @@ import type { ForecastDay } from "@/app/api/weather/route";
 type WeatherState =
   | { status: "idle" }
   | { status: "loading" }
-  | { status: "done"; days: ForecastDay[] }
+  | { status: "done"; place: string; days: ForecastDay[] }
   | { status: "error"; message: string };
 
 /** Turns a WMO weather code (what Open-Meteo returns) into words. */
@@ -33,22 +33,23 @@ function formatDate(date: string) {
 }
 
 /**
- * "Show my weather" button: asks the browser for the visitor's location,
- * then fetches a 10-day forecast from our /api/weather route.
+ * "Show local weather" button: fetches a 10-day forecast for the trip's
+ * starting city from our /api/weather route.
  */
-export function WeatherButton() {
+export function WeatherButton({ city }: { city: string }) {
   const [state, setState] = useState<WeatherState>({ status: "idle" });
 
-  async function loadForecast({ coords }: GeolocationPosition) {
+  async function showWeather() {
+    if (!city) {
+      setState({ status: "error", message: "Enter a starting city first." });
+      return;
+    }
+    setState({ status: "loading" });
     try {
       const res = await fetch("/api/weather", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        // Rounded to about 1 km: enough for a forecast.
-        body: JSON.stringify({
-          latitude: Math.round(coords.latitude * 100) / 100,
-          longitude: Math.round(coords.longitude * 100) / 100,
-        }),
+        body: JSON.stringify({ city }),
       });
       const data = await res.json();
       if (!res.ok || !Array.isArray(data.days)) {
@@ -58,7 +59,7 @@ export function WeatherButton() {
         });
         return;
       }
-      setState({ status: "done", days: data.days });
+      setState({ status: "done", place: data.place, days: data.days });
     } catch {
       setState({
         status: "error",
@@ -67,46 +68,22 @@ export function WeatherButton() {
     }
   }
 
-  function showWeather() {
-    if (!navigator.geolocation) {
-      setState({
-        status: "error",
-        message: "This browser can't share your location.",
-      });
-      return;
-    }
-    setState({ status: "loading" });
-    navigator.geolocation.getCurrentPosition(
-      loadForecast,
-      (error) => {
-        setState({
-          status: "error",
-          message:
-            error.code === error.PERMISSION_DENIED
-              ? "Location is blocked. Allow it for this site in your browser's address bar, then try again."
-              : "Couldn't find your location. Try again.",
-        });
-      },
-      { timeout: 10000 },
-    );
-  }
-
   return (
-    <div className="mt-8 flex flex-col items-center gap-4">
+    <div className="flex flex-col items-center gap-4">
       <button
         type="button"
         onClick={showWeather}
         disabled={state.status === "loading"}
         className="rounded-full bg-amber-300 px-6 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200 disabled:cursor-wait disabled:opacity-70"
       >
-        {state.status === "loading" ? "Checking the sky…" : "🌦️ Show my weather"}
+        {state.status === "loading" ? "Checking the sky…" : "🌦️ Show local weather"}
       </button>
 
       <div aria-live="polite" className="w-full">
         {state.status === "done" && (
           <div className="rounded-xl border border-white/15 bg-slate-950/40 p-4 text-left text-sm backdrop-blur-sm">
             <p className="font-medium text-amber-200">
-              Next 10 days where you are
+              Next 10 days in {state.place}
             </p>
             <ul className="mt-2 divide-y divide-white/10">
               {state.days.map((day) => (

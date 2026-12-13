@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { ItineraryCards } from "@/components/itinerary-cards";
+import { WeatherButton } from "@/components/weather-button";
 import { MAX_DAYS, MONTHS, type Itinerary } from "@/lib/itinerary";
 
 type PlanState =
@@ -16,6 +17,7 @@ const input =
 /** The trip form. Sends the details to /api/plan and shows the plan. */
 export function TripForm() {
   const [state, setState] = useState<PlanState>({ status: "idle" });
+  const [startCity, setStartCity] = useState("");
 
   async function planTrip(event: FormEvent<HTMLFormElement>) {
     // Submitting through onSubmit keeps what was typed if planning fails.
@@ -62,7 +64,15 @@ export function TripForm() {
         </label>
         <label>
           Starting city
-          <input name="startCity" required maxLength={200} placeholder="Delhi" className={input} />
+          <input
+            name="startCity"
+            required
+            maxLength={200}
+            placeholder="Delhi"
+            value={startCity}
+            onChange={(event) => setStartCity(event.target.value)}
+            className={input}
+          />
         </label>
         <label>
           Month
@@ -99,6 +109,9 @@ export function TripForm() {
           {state.status === "loading" ? "Planning your trip…" : "Plan my trip"}
         </button>
       </form>
+
+      {/* The key clears the old forecast when the city changes. */}
+      <WeatherButton key={startCity.trim()} city={startCity.trim()} />
 
       <div aria-live="polite">
         {state.status === "done" && (

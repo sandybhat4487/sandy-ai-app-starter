@@ -115,7 +115,7 @@ ai-app-starter/
 ├── components/
 │   ├── trip-form.tsx         # The trip form (runs in the browser)
 │   ├── itinerary-cards.tsx   # One card per day of the plan
-│   ├── weather-button.tsx    # "Show my weather" button (runs in the browser)
+│   ├── weather-button.tsx    # "Show local weather" button (runs in the browser)
 │   └── rangoli.tsx           # Decorative rangoli art for the landing page
 ├── lib/
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
@@ -166,7 +166,7 @@ Fill in the form on the home page and click **Plan my trip**. `POST /api/plan` s
 
 ## Local weather
 
-**🌦️ Show my weather** (on the home page) asks for your location, then lists the next 10 days. The browser rounds your coordinates to about 1 km and sends them to `POST /api/weather`, which asks [Open-Meteo](https://open-meteo.com) for the forecast. It needs no API key, is free for non-commercial use, and doesn't use Gemini.
+**🌦️ Show local weather** (on the home page) lists the next 10 days for the city in the form's **Starting city** field. `POST /api/weather` asks [Open-Meteo](https://open-meteo.com) where that city is, then for its forecast. It needs no API key, is free for non-commercial use, and doesn't use Gemini.
 
 ## Working with AI coding assistants
 

@@ -1,6 +1,5 @@
 import { Rangoli } from "@/components/rangoli";
 import { TripForm } from "@/components/trip-form";
-import { WeatherButton } from "@/components/weather-button";
 
 type ChangelogEntry = {
   milestone: string;
@@ -28,7 +27,7 @@ const changelog: ChangelogEntry[] = [
       "Model ID set in one place: lib/model.ts",
       "Shared project rules for AI coding assistants",
       "Night-sky landing page with rangoli-inspired art",
-      "\"Show my weather\" button with a 10-day local forecast",
+      "\"Show local weather\" button with a 10-day forecast for your starting city",
     ],
   },
 ];
@@ -55,7 +54,6 @@ export default function Home() {
         </p>
         <TripForm />
 
-        <WeatherButton />
 
         <section aria-labelledby="changelog" className="mt-16 text-left">
           <h2
